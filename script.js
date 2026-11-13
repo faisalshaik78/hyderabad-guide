@@ -33,6 +33,10 @@ if (toggle && menu) {
 
   toggle.addEventListener('change', syncToggleState);
 
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 760 && toggle.checked) closeMenu();
+  });
+
   menu.addEventListener('click', event => {
     const link = event.target.closest('a');
     if (!link) return;
