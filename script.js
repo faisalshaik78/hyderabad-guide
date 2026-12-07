@@ -2,6 +2,7 @@
 
 const toggle = document.getElementById('nav-toggle');
 const menu = document.querySelector('.menu');
+const burger = document.querySelector('.burger');
 
 if (toggle && menu) {
   const syncToggleState = () => {
@@ -24,7 +25,7 @@ if (toggle && menu) {
 
       link.classList.toggle('is-active', active);
       if (active) {
-        link.setAttribute('aria-current', 'page');
+        link.setAttribute('aria-current', 'location');
       } else {
         link.removeAttribute('aria-current');
       }
@@ -39,16 +40,13 @@ if (toggle && menu) {
 
   menu.addEventListener('click', event => {
     const link = event.target.closest('a');
-    if (!link) return;
-
-    if (window.innerWidth <= 760) {
-      closeMenu();
-    }
+    if (link && window.innerWidth <= 760) closeMenu();
   });
 
   document.addEventListener('click', event => {
-    if (window.innerWidth > 760) return;
-    if (!menu.contains(event.target) && !toggle.contains(event.target)) {
+    if (window.innerWidth > 760 || !toggle.checked) return;
+    if (!menu.contains(event.target) && !toggle.contains(event.target) &&
+        !(burger && burger.contains(event.target))) {
       closeMenu();
     }
   });
@@ -61,5 +59,6 @@ if (toggle && menu) {
   });
 
   setActiveLink();
+  syncToggleState();
   window.addEventListener('hashchange', setActiveLink);
 }
